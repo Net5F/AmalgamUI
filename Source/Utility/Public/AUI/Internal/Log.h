@@ -1,5 +1,6 @@
 #pragma once
 
+#include "AUI/LogMessage.h"
 #include <SDL3/SDL_stdinc.h>
 #include <cstdarg>
 #include <cstdio>
@@ -51,7 +52,8 @@
 namespace AUI
 {
 /**
- * Facilitates logging info and errors to stdout or a log file.
+ * Facilitates logging info and errors to stdout and/or a log file, or to the
+ * consumer's callback (see Core::setLogCallback()).
  *
  * Our logging system has 5 levels:
  *   AUI_LOG_INFO: Print the given string in release and debug.
@@ -94,19 +96,34 @@ public:
 
     /**
      * Opens a file with the given file name and enables file logging.
+     *
+     * Note: If a callback is set, the file won't be written to.
      */
     static void enableFileLogging(const std::string& fileName);
+
+    /**
+     * See Core::setLogCallback().
+     */
+    static void setCallback(LogCallback newCallback);
 
 private:
     /** The file to write logs to, or nullptr if file logging isn't enabled. */
     static std::FILE* logFilePtr;
 
+    /** If set, receives all messages instead of stdout and the log file. */
+    static LogCallback callback;
+
     /**
-     * Prints the given prefix, followed by the given expression, to stdout
-     * (and a file, if enabled).
+     * Returns the text that results from formatting the given printf-style
+     * expression.
      */
-    static void print(const char* prefix, const char* expression,
-                      std::va_list arg);
+    static std::string format(const char* expression, std::va_list arg);
+
+    /**
+     * If a callback is set, passes the given message to it. Otherwise, writes
+     * the message to stdout (and a file, if enabled).
+     */
+    static void write(const LogMessage& message);
 };
 
 } /* End namespace AUI */

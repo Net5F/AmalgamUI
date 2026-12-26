@@ -6,6 +6,7 @@ target_sources(AmalgamUI
         Private/SDLHelpers.cpp
     PUBLIC
         Public/AUI/AssetCache.h
+        Public/AUI/LogMessage.h
         Public/AUI/ScalingHelpers.h
         Public/AUI/SDLHelpers.h
 

@@ -3,6 +3,7 @@
 #include <SDL3/SDL_render.h>
 #include <SDL3_image/SDL_image.h>
 #include <SDL3_ttf/SDL_ttf.h>
+#include <utility>
 
 namespace AUI
 {
@@ -59,6 +60,11 @@ void Core::setDragTriggerDistance(float newDragTriggerDistance)
 {
     dragTriggerDistance = newDragTriggerDistance;
     squaredDragTriggerDistance = dragTriggerDistance * dragTriggerDistance;
+}
+
+void Core::setLogCallback(LogCallback newLogCallback)
+{
+    Log::setCallback(std::move(newLogCallback));
 }
 
 bool Core::getIsTextInputFocused()

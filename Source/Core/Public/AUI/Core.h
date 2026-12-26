@@ -1,6 +1,7 @@
 #pragma once
 
 #include "AUI/AssetCache.h"
+#include "AUI/LogMessage.h"
 #include "AUI/ScreenResolution.h"
 #include <string>
 #include <memory>
@@ -70,6 +71,20 @@ public:
      * See EventRouter.h member comments for full information on drag and drop.
      */
     static void setDragTriggerDistance(float newDragTriggerDistance);
+
+    /**
+     * Sets a callback to receive this library's log messages, e.g. so they can
+     * be forwarded to your application's log. If unset, messages are written to
+     * stdout.
+     *
+     * May be called before initialize(). To receive every message, call this
+     * before doing anything else with this library.
+     *
+     * Note: If an error is fatal, the library will std::abort() as soon as the
+     *       callback returns. If you need the message to be saved, make sure to
+     *       flush it.
+     */
+    static void setLogCallback(LogCallback newLogCallback);
 
     /**
      * If true, a TextInput widget is currently focused and receiving keyboard

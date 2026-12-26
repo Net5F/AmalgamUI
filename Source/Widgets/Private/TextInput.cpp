@@ -7,19 +7,6 @@
 
 namespace AUI
 {
-/**
- * An empty string for getText() to return when we're displaying hint text.
- *
- * TODO: Make getText() return std::string_view. This will require updating a
- *       lot of ResourceImporter code to use std::from_chars (std::stoi doesn't
- *       support std::string_view), but it's probably worth it.
- */
-const std::string& getEmptyString()
-{
-    static std::string emptyString{};
-    return emptyString;
-}
-
 TextInput::TextInput(const SDL_FRect& inLogicalExtent,
                      const std::string& inDebugName)
 : Widget(inLogicalExtent, inDebugName)
@@ -186,8 +173,12 @@ void TextInput::setText(std::string_view inText)
 const std::string& TextInput::getText()
 {
     // If we're displaying the hint text, return an empty string.
+    // TODO: Make this return std::string_view. This will require updating a
+    //       lot of ResourceImporter code to use std::from_chars (std::stoi
+    //       doesn't support std::string_view), but it's probably worth it.
     if (hintTextActive) {
-        return getEmptyString();
+        static const std::string emptyString{};
+        return emptyString;
     }
 
     // Not displaying hint text. Return the user's text.

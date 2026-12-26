@@ -4,7 +4,7 @@
 
 namespace AUI
 {
-FILE* logFilePtr = nullptr;
+std::FILE* Log::logFilePtr{nullptr};
 
 void Log::info(const char* expression, ...)
 {

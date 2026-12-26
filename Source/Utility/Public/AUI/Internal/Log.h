@@ -1,8 +1,8 @@
 #pragma once
 
 #include <SDL3/SDL_stdinc.h>
-#include <atomic>
 #include <cstdarg>
+#include <cstdio>
 #include <cstdlib>
 #include <string>
 
@@ -27,7 +27,7 @@
 #else
 #define AUI_LOG_DEBUG(...)                                                     \
     do {                                                                       \
-        AM::Log::info(__VA_ARGS__);                                            \
+        AUI::Log::info(__VA_ARGS__);                                           \
     } while (false)
 
 #define AUI_LOG_ERROR(...)                                                     \
@@ -98,6 +98,9 @@ public:
     static void enableFileLogging(const std::string& fileName);
 
 private:
+    /** The file to write logs to, or nullptr if file logging isn't enabled. */
+    static std::FILE* logFilePtr;
+
     /**
      * Prints the given prefix, followed by the given expression, to stdout
      * (and a file, if enabled).

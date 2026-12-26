@@ -14,7 +14,7 @@ Container::Container(const SDL_FRect& inLogicalExtent,
 std::unique_ptr<Widget>& Container::operator[](std::size_t index)
 {
     if (elements.size() <= index) {
-        AUI_LOG_FATAL("Given index is out of bounds. Index: %u, Size: %u",
+        AUI_LOG_FATAL("Given index is out of bounds. Index: %zu, Size: %zu",
                       index, elements.size());
     }
 
@@ -58,7 +58,7 @@ void Container::erase(std::size_t index)
 {
     if (elements.size() <= index) {
         AUI_LOG_FATAL("Tried to remove element that doesn't exist in "
-                      "container. Index: %u, Size: %u",
+                      "container. Index: %zu, Size: %zu",
                       index, elements.size());
         return;
     }
